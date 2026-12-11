@@ -1,5 +1,13 @@
-# Exact 0/1 knapsack solver – Part 1 (parse, solve_case, dp_cap, dp_val)
-# mitm() and pareto() defined in later parts
+"""Exact 0/1 knapsack solver for the make.fun Knapsack Blitz bounty.
+
+Reads one batch from the single file in the input directory and writes one
+answer line per case to the output directory. For every case the solver picks
+the cheapest exact method the case's bounds allow: all items fit, a dynamic
+program over capacities, a dynamic program over values, meet in the middle
+for at most thirty usable items, or a Pareto-frontier pass as a safety net.
+Only the Python standard library is used and nothing is read from standard
+input or written to standard output.
+"""
 
 def parse(data):
     it = iter(int(x) for x in data.split())
